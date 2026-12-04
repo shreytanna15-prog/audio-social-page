@@ -1,26 +1,73 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #131319;
+  --foreground: #e4e1ea;
+  --card: #1b1b21;
+  --muted: #2a2930;
+  --muted-foreground: #958ea0;
+  --border: rgba(255, 255, 255, 0.08);
+  --primary: #a078ff;
+  --primary-brand: #8b5cf6;
+  --primary-deep: #7c3aed;
+  --on-primary: #f8fafc;
+  --ring: #d0bcff;
+  --surface-lowest: #0e0e14;
+  --surface: #1f1f25;
+  --destructive: #ef4444;
+  --lavender: #c4b5fd;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-brand: var(--primary-brand);
+  --color-primary-deep: var(--primary-deep);
+  --color-on-primary: var(--on-primary);
+  --color-ring: var(--ring);
+  --color-surface-lowest: var(--surface-lowest);
+  --color-surface: var(--surface);
+  --color-destructive: var(--destructive);
+  --color-lavender: var(--lavender);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+::selection {
+  background: color-mix(in srgb, var(--primary) 35%, transparent);
+}
+
+@keyframes waveform-pulse {
+  0%,
+  100% {
+    transform: scaleY(0.45);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.waveform-bar {
+  transform-origin: center bottom;
+  animation: waveform-pulse 1.8s ease-in-out infinite;
 }
